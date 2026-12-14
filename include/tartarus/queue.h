@@ -139,4 +139,34 @@ static inline bool push_tail_lfqueue_spmc(struct LFQueue *queue,
 	return true;
 }
 
+static inline bool pop_head_lfqueue_spmc(struct LFQueue *queue, void *out,
+					 usize size)
+{
+}
+
+static inline bool pop_tail_lfqueue_spmc(struct LFQueue *queue, void *out,
+					 usize size)
+{
+}
+
+static inline bool push_tail_lfqueue_mpsc(struct LFQueue *queue,
+					  const void *val, usize size)
+{
+}
+
+static inline bool pop_head_lfqueue_mpsc(struct LFQueue *queue, void *out,
+					 usize size)
+{
+}
+
+static inline bool push_tail_lfqueue_spsc(struct LFQueue *queue,
+					  const void *val, usize size)
+{
+}
+
+static inline bool pop_head_lfqueue_spsc(struct LFQueue *queue, void *out,
+					 usize size)
+{
+}
+
 #endif /* TARTARUS_QUEUE_H */

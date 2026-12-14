@@ -40,4 +40,6 @@ typedef void *nullptr_t;
 
 #define NULL ((void *)0)
 
+#define BIT(n) (1ull << (n))
+
 #endif /* TARTARUS_INT_TYPES_H */

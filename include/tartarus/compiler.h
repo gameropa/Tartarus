@@ -7,6 +7,11 @@
 #define likely(x) __builtin_expect(!!(x), 1)
 #define unlikely(x) __builtin_expect(!!(x), 0)
 
+#define prefetch_r(addr, loc) __builtin_prefetch((addr), 0, (loc))
+#define prefetch_w(addr, loc) __builtin_prefetch((addr), 1, (loc))
+
+#define __always_inline __attribute__((always_inline)) inline
+
 #define __UNIQUE_ID(name) \
 	__PASTE(__UNIQUE_ID_, __PASTE(name, __PASTE(_, __COUNTER__)))
 

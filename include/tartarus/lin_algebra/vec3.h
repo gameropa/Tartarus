@@ -16,7 +16,7 @@ struct Vec3 {
 		};
 		float arr[3];
 	};
-} __attribute__((packed));
+} __attribute__((aligned(16)));
 
 /**
  * @brief Adds two vectors and returns the result.

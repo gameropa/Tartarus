@@ -12,7 +12,7 @@ struct Quaternion {
 	union {
 		struct {
 			float scal;
-			struct Vec3 vec;
+			struct Vec3 vec __attribute__((packed));
 		};
 		struct {
 			float w, i, j, k;

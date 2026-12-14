@@ -142,12 +142,17 @@ static inline bool in_range32(u32 val, u32 start, u32 len)
 		 in_range32(val, start, len) :                        \
 		 in_range64(val, start, len))
 
-#define swap(a, b)                     \
-	do {                           \
-		typeof(a) __tmp = (a); \
-		(a) = (b);             \
-		(b) = __tmp;           \
+#define ptr_swap(a, b)                         \
+	do {                                   \
+		typeof(a) __a = (a);           \
+		typeof(b) __b = (b);           \
+		(void)(&__a == &__b);          \
+		typeof(*(__a)) __tmp = *(__a); \
+		*(__a) = *(__b);               \
+		*(__b) = __tmp;                \
 	} while (0)
+
+#define swap(a, b) ptr_swap(&(a), &(b))
 
 #define MIN(a, b) __cmp(min, a, b)
 #define MAX(a, b) __cmp(max, a, b)

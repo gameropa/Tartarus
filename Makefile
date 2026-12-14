@@ -1,5 +1,5 @@
 CC := gcc
-CFLAGS := -std=c23 -Wall -Wextra -ffreestanding -O2 -fno-strict-aliasing
+CFLAGS := -std=c23 -Wall -Wextra -ffreestanding -nostdlib -nostdinc -O2 -fno-strict-aliasing
 
 ARCH_NAME := generic
 OS_NAME   := generic
@@ -36,7 +36,7 @@ INCLUDE_FLAGS := -Iinclude \
 
 CFLAGS += $(INCLUDE_FLAGS)
 
-SRC_C   := $(shell find src -type f -name '*.c' 2>/dev/null)
+SRC_C := $(shell find src lib arch/$(ARCH_NAME)/$(OS_NAME) arch/$(ARCH_NAME)/common -type f -name '*.c' 2>/dev/null)
 SRC_ASM := $(shell find arch/$(ARCH_NAME)/$(OS_NAME) -type f -name '*.S' 2>/dev/null)
 
 OBJ := $(SRC_C:.c=.o) $(SRC_ASM:.S=.o)
